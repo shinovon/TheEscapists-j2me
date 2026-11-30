@@ -9896,7 +9896,7 @@ public class Game extends GameCanvas implements Runnable, Constants {
 			int w = fontWidths[c];
 
 			if (USE_FONT_CACHE) {
-				Image img;
+				Image img = null;
 				img: {
 					int id = c | (fontColor << 16);
 
@@ -9997,7 +9997,7 @@ public class Game extends GameCanvas implements Runnable, Constants {
 			int w = fontWidths[c];
 
 			if (USE_FONT_CACHE) {
-				Image img;
+				Image img = null;
 				img: {
 					int id = c | (fontColor << 16);
 
