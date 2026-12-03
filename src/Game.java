@@ -2702,7 +2702,8 @@ public class Game extends GameCanvas implements Runnable, Constants {
 				altControls = hasPointerEvents() && !"None".equals(System.getProperty("com.nokia.keyboard.type"))
 						&& !nokiaE6 && !j2meloader;
 			}
-			if (!"true".equals(System.getProperty("supports.mixing"))) {
+			if (!"true".equals(System.getProperty("supports.mixing"))
+					|| (PREFETCH_SFX && !Sound.sfxPrefetched)) {
 				Sound.volumeSfx = 0;
 			}
 			bgImg = Image.createImage("/logo.png");
