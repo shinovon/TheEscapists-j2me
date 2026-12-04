@@ -62,7 +62,9 @@ public class Sound implements Runnable, PlayerListener, Constants {
 		// so the fallback to S40 method was introduced.
 		prefetch: {
 			String p = System.getProperty("microedition.platform");
-			if (p == null || p.indexOf("=S60") == -1 || p.indexOf("java_build_version=1.0.2") != -1) {
+			if (p == null || p.indexOf("=S60") == -1 || p.indexOf("java_build_version=1.0.2") != -1
+					// i8510/i7110
+					|| p.indexOf("java_build_version=74705") != -1) {
 				break prefetch;
 			}
 
