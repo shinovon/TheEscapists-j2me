@@ -105,6 +105,7 @@
 - [ ] Crafting notes
 - [ ] Items decay
 - [ ] Hunger (https://www.youtube.com/watch?v=GUuh1bKpCkU)
+- [ ] Trails from snipers and rope animations
 
 # OST
 
