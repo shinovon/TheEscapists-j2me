@@ -2550,6 +2550,9 @@ public class Game extends GameCanvas implements Runnable, Constants {
 					}
 					resetCamera = true;
 
+					player.inventory[0] = Items.ROLL_OF_DUCT_TAPE | Items.ITEM_DEFAULT_DURABILITY;
+					player.inventory[1] = Items.LENGTH_OF_ROPE | Items.ITEM_DEFAULT_DURABILITY;
+
 //					int desk = player.desk;
 //					containers[3 + desk + 4] = Items.GUARD_OUTFIT | Items.ITEM_DEFAULT_DURABILITY;
 //					containers[3 + desk + 5] = Items.PLASTIC_CELL_KEY | Items.ITEM_DEFAULT_DURABILITY;
@@ -8696,6 +8699,7 @@ public class Game extends GameCanvas implements Runnable, Constants {
 			break;
 		}
 		}
+		// FIXME should not reach but it somehow does
 		return "Error!";
 	}
 

@@ -63,6 +63,7 @@
 - [x] Job board
 - [x] Owned items (needed for favors, mail and library)
 - [x] NPC interaction
+- [x] Tying npcs
 - [ ] Cameras
 - [ ] Player jobs (WIP)
   - [x] Janitor
@@ -86,7 +87,6 @@
 - [ ] NPC opinions (WIP)
 - [ ] Recruiting
 - [ ] Stepladder
-- [ ] Tying npcs
 - [ ] Jeep
 - [ ] More gym objects
 - [ ] Spotlights

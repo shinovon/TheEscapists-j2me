@@ -570,45 +570,47 @@ class NPC implements Constants {
 				yFloat = this.y = y * TILE_SIZE;
 				wakeupTimer = TPS * 20;
 				angerTimer = TPS * 10 + rng.nextInt(TPS * 50);
-			} else if (layer == LAYER_GROUND && --wakeupTimer == 0) {
-				if (guard) {
-					map.guardsDown--;
+			} else if (layer == LAYER_GROUND && animation != ANIM_TIED) {
+				if (--wakeupTimer == 0) {
+					if (guard) {
+						map.guardsDown--;
 
-					if (typedId < 5) {
-						boolean hasKey = false;
-						loop: for (int i = 0; i < 6; ++i) {
-							if (i == Items.ITEM_NULL) continue;
-							switch (inventory[i] & Items.ITEM_ID_MASK) {
-							case Items.CELL_KEY:
-							case Items.STAFF_KEY:
-							case Items.ENTRANCE_KEY:
-							case Items.UTILITY_KEY:
-							case Items.WORK_KEY:
-								hasKey = true;
-								break loop;
+						if (typedId < 5) {
+							boolean hasKey = false;
+							loop: for (int i = 0; i < 6; ++i) {
+								if (i == Items.ITEM_NULL) continue;
+								switch (inventory[i] & Items.ITEM_ID_MASK) {
+								case Items.CELL_KEY:
+								case Items.STAFF_KEY:
+								case Items.ENTRANCE_KEY:
+								case Items.UTILITY_KEY:
+								case Items.WORK_KEY:
+									hasKey = true;
+									break loop;
+								}
+							}
+							if (!hasKey) {
+								map.note = NOTE_SOLITARY;
+								map.solitaryReason = REASON_KEY;
 							}
 						}
-						if (!hasKey) {
-							map.note = NOTE_SOLITARY;
-							map.solitaryReason = REASON_KEY;
-						}
+					} else if (inmate) {
+						map.inmatesDown--;
 					}
-				} else if (inmate) {
-					map.inmatesDown--;
+					wakeupTimer = -1;
+					animation = ANIM_REGULAR;
+					chaseTarget = null;
+					aiState = AI_RESET;
+					aiWaitTimer = TPS;
+					health = statStrength >> 1;
+					carried = false;
+					if (map.player.carry == this) {
+						map.player.carry = null;
+					}
+					return;
 				}
-				wakeupTimer = -1;
-				animation = ANIM_REGULAR;
-				chaseTarget = null;
-				aiState = AI_RESET;
-				aiWaitTimer = TPS;
-				health = statStrength >> 1;
-				carried = false;
-				if (map.player.carry == this) {
-					map.player.carry = null;
-				}
-				return;
+				animation = ANIM_STUNNED;
 			}
-			animation = ANIM_STUNNED;
 			return;
 		}
 		if (layer != LAYER_GROUND || carried) {
@@ -3236,8 +3238,11 @@ class NPC implements Constants {
 
 				if (layer == LAYER_GROUND && (item == Items.ROLL_OF_DUCT_TAPE || item == Items.LENGTH_OF_ROPE)) {
 					if (npc.health > 0) return;
+					// tie up downed npc
 
-					// TODO
+					// TODO should it have timer?
+					npc.animation = ANIM_TIED;
+					inventory[slot] = Items.ITEM_NULL;
 					return;
 				}
 			}
