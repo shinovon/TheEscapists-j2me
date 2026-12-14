@@ -4292,7 +4292,9 @@ class NPC implements Constants {
 		layer = LAYER_GROUND;
 		animation = ANIM_LYING;
 		health = statStrength / 3;
-		map.fatigue = 0;
+		// fatigure gets subtracted instead of resetting to 0
+		map.fatigue -= 50;
+		if (map.fatigue < 0) map.fatigue = 0;
 		map.heat = 0;
 		fighting = 0;
 		stealing = 0;
