@@ -3814,12 +3814,19 @@ public class Game extends GameCanvas implements Runnable, Constants {
 			for (int i = 1; i < n; ++i) {
 				NPC npc = chars[i];
 				if (npc == null || (!npc.inmate && !npc.guard)) continue;
-				// TODO npcLevel
-				int b = npcLevel * 15;
-				npc.statStrength = Math.max(5, Math.min(90, b + NPC.rng.nextInt(30)));
-				npc.statSpeed = Math.max(5, Math.min(90, b + NPC.rng.nextInt(30)));
-				npc.statIntellect = Math.max(5, Math.min(90, b + NPC.rng.nextInt(30)));
-				npc.statOpinion = Math.max(5, Math.min(90, 60 - b + NPC.rng.nextInt(30)));
+				// reference: https://www.youtube.com/watch?v=KjABxz-7YfA
+				int b = npcLevel * 25;
+				npc.statStrength = Math.max(5, Math.min(90, b + NPC.rng.nextInt(25)));
+				npc.statSpeed = Math.max(5, Math.min(90, b + NPC.rng.nextInt(25)));
+				npc.statIntellect = Math.max(5, Math.min(90, b + NPC.rng.nextInt(25)));
+				if (npc.guard) {
+					npc.statOpinion = 15 + NPC.rng.nextInt(65);
+				} else if (npcLevel == 1) {
+					npc.statOpinion = 50 + NPC.rng.nextInt(50);
+				} else {
+					// TODO
+					npc.statOpinion = Math.max(5, Math.min(90, 60 - b + NPC.rng.nextInt(30)));
+				}
 				npc.health = npc.statStrength >> 1;
 
 				npc.updateItems();
@@ -3877,10 +3884,10 @@ public class Game extends GameCanvas implements Runnable, Constants {
 						}
 						containers[idx + 1 + j] = item;
 					}
-				} else if (owner == -Objects.CUTLERY_TABLE) {
+				} else if (owner == -Objects.CUTLERY_TABLE) { // TODO should refill every day actually
 					for (j = 0; j < 20; ++j) {
 						int item;
-						switch (NPC.rng.nextInt(3)) {
+						switch (NPC.rng.nextInt(4)) {
 						case 0:
 							item = Items.PLASTIC_SPOON | Items.ITEM_DEFAULT_DURABILITY;
 							break;
