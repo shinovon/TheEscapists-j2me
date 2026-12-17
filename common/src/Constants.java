@@ -77,7 +77,7 @@ public interface Constants {
 	// Use more sprite variations for inmates
 	static final boolean MORE_INMATES = true;
 	// Use font cache, all characters will be pre-allocated otherwise
-	static final boolean USE_FONT_CACHE = false;
+	static final boolean USE_FONT_CACHE = true;
 	// Use int[] rgb arrays with drawRGB for rendering text, works with USE_FONT_CACHE
 	//  slower but fixes huge stutters on W810i because Image.createRGBImage is very slow there
 	static final boolean USE_RGB_FONT_CACHE = false;
